@@ -48,7 +48,6 @@ input{flex:1;min-width:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;transition:.25s}
 .card:hover{box-shadow:0 14px 34px rgba(0,0,0,.13);transform:translateY(-4px)}
-.card>img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:pointer;background:var(--grey)}
 .info{padding:18px}
 .info h3{font-size:27px}
 .meta{font-size:14px;color:var(--muted)}
@@ -189,4 +188,109 @@ td:first-child{color:var(--muted)}
 
 <footer>&copy; <span id="yr"></span> Bike Mania. All rights reserved.</footer>
 <a class="btn wa js-wa" target="_blank">WhatsApp</a>
-<div
+<div class="bar"><a class="btn white js-call">Call</a><a class="btn js-wa" target="_blank">WhatsApp</a><a class="btn white js-dir" target="_blank">Directions</a></div>
+
+<dialog id="modal"></dialog>
+<dialog id="welcome">
+  <button class="close" onclick="welcome.close()" aria-label="Close">×</button>
+  <div class="top"><h3>Welcome to Bike Mania</h3><p>Your next ride is waiting</p></div>
+  <div class="body">
+    <a class="btn" href="#bikes" onclick="welcome.close()">View Bikes</a>
+    <a class="btn line js-wa" target="_blank">Ask on WhatsApp</a>
+  </div>
+</dialog>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzyzTg_AQ-YoX6uITCZLJRLwI3SxBuUhxNbMMrk0LQueEFu_YRqTnWvDd4fVHoi8p6w/exec';
+
+const $ = id => document.getElementById(id);
+const all = q => document.querySelectorAll(q);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const NOPHOTO = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23f4f4f5'/><text x='200' y='155' fill='%2362636a' font-family='Arial' text-anchor='middle'>Photo coming soon</text></svg>";
+const photos = b => {
+  const list = String(b.photos || '').split(',').map(p => p.trim()).filter(Boolean)
+    .map(p => p.startsWith('http') ? p : encodeURIComponent(p));
+  return list.length ? list : [NOPHOTO];
+};
+const img = (src, cls) => `<img class="${cls || ''}" src="${esc(src)}" alt="Bike photo" onerror="this.onerror=null;this.src=NOPHOTO">`;
+const num = v => Number(String(v).replace(/[^0-9]/g, ''));
+const money = v => v ? 'PKR ' + num(v).toLocaleString('en-PK') : 'Ask for price';
+
+let bikes = [], brand = '', phone = '923079549577';
+const waLink = t => `https://wa.me/${phone}?text=${encodeURIComponent(t)}`;
+const ask = b => waLink(`Hello, is this bike available? ${b.title} (${b.year}, ${b.color})`);
+
+function contact(map) {
+  all('.js-wa').forEach(a => a.href = waLink('Hello Bike Mania, I want to ask about a bike.'));
+  all('.js-call').forEach(a => a.href = 'tel:+' + phone);
+  all('.js-dir').forEach(a => a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(map));
+  $('map').src = 'https://www.google.com/maps?q=' + encodeURIComponent(map) + '&output=embed';
+}
+
+function chips() {
+  const names = ['', ...new Set(bikes.map(b => b.brand).filter(Boolean))];
+  $('chips').innerHTML = names.map(n => `<button class="btn ${n === brand ? '' : 'line'}" data-b="${esc(n)}">${esc(n || 'All Bikes')}</button>`).join('');
+  all('#chips button').forEach(x => x.onclick = () => { brand = x.dataset.b; chips(); render(); });
+}
+
+function render() {
+  const q = $('search').value.toLowerCase(), sort = $('sort').value;
+  const list = bikes.map((b, i) => ({b, i}))
+    .filter(({b}) => (!brand || b.brand === brand) && `${b.title} ${b.brand} ${b.year} ${b.color}`.toLowerCase().includes(q));
+  if (sort === 'low') list.sort((x, y) => num(x.b.price) - num(y.b.price));
+  if (sort === 'high') list.sort((x, y) => num(y.b.price) - num(x.b.price));
+  if (sort === 'new') list.sort((x, y) => y.b.year - x.b.year);
+  $('grid').innerHTML = list.map(({b, i}) => `<div class="card">
+      <span onclick="openBike(${i})">${img(photos(b)[0])}</span>
+      ${b.status === 'Sold' ? '<div class="sold">SOLD</div>' : ''}
+      <div class="info"><h3>${esc(b.title)}</h3>
+      <div class="meta">${esc(b.year)} · ${esc(b.cc)}cc · ${esc(b.color)}</div>
+      <div class="price">${money(b.price)}</div>
+      <div class="two"><button class="btn line" onclick="openBike(${i})">View Details</button>
+      ${b.status === 'Sold' ? '<a class="btn" href="#bikes">Sold</a>' : `<a class="btn" target="_blank" href="${esc(ask(b))}">WhatsApp</a>`}</div></div></div>`).join('') || 'No bikes found.';
+  all('.card>span').forEach(s => s.style.cursor = 'pointer');
+  all('.card>span img').forEach(i => i.style.cssText = 'width:100%;aspect-ratio:4/3;object-fit:cover;display:block');
+}
+
+function openBike(i) {
+  const b = bikes[i], p = photos(b);
+  const rows = [['Brand',b.brand],['Model year',b.year],['Engine capacity',b.cc + ' cc'],['Engine type',b.type],['Condition',b.condition],['Accidental',b.accidental],['Colour',b.color],['Mileage',b.mileage ? num(b.mileage).toLocaleString() + ' km' : '-']];
+  $('modal').innerHTML = `<button class="close" onclick="modal.close()" aria-label="Close">×</button>
+    ${img(p[0], 'main')}
+    <div class="thumbs">${p.map(x => img(x)).join('')}</div>
+    <div class="info"><h3>${esc(b.title)}</h3><div class="price">${money(b.price)}</div>
+    <table>${rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+    ${b.status === 'Sold' ? '<b>This bike has been sold.</b>' : `<a class="btn" target="_blank" href="${esc(ask(b))}">Ask on WhatsApp</a>`}</div>`;
+  all('#modal .thumbs img').forEach(t => t.onclick = () => document.querySelector('#modal .main').src = t.src);
+  $('modal').showModal();
+}
+
+function start(d) {
+  bikes = d.bikes;
+  const s = d.settings;
+  phone = String(s.whatsapp).replace(/\D/g, '').replace(/^0/, '92');
+  ['headline','subline','address','weekdays','sunday'].forEach(k => { if (s[k]) $(k).textContent = s[k]; });
+  contact(s.map);
+  $('faqs').innerHTML = d.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  chips();
+  render();
+}
+
+$('search').oninput = $('sort').onchange = render;
+$('menu').onclick = () => $('nav').classList.toggle('open');
+all('#nav a').forEach(a => a.addEventListener('click', () => $('nav').classList.remove('open')));
+$('modal').onclick = e => { if (e.target === $('modal')) $('modal').close(); };
+$('yr').textContent = new Date().getFullYear();
+contact('DHA Phase 6, Lahore');
+
+setTimeout(() => {
+  let seen;
+  try { seen = sessionStorage.getItem('welcome'); sessionStorage.setItem('welcome', '1'); } catch (e) {}
+  if (!seen && !document.querySelector('dialog[open]')) $('welcome').showModal();
+}, 1500);
+
+fetch(API_URL).then(r => r.json()).then(start)
+  .catch(() => $('grid').textContent = 'Could not load bikes. Please refresh the page.');
+</script>
+</body>
+</html>
