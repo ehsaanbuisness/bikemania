@@ -188,3 +188,67 @@ fetch(API_URL).then(r => r.json()).then(start)
 </script>
 </body>
 </html>
+<style>
+:root{--navy:#1b1140;--red:#ff4d6d;--gold:#2ee6c8;--bg:#f7f4ff;--muted:#665f85}
+header{background:rgba(27,17,64,.92);backdrop-filter:blur(10px)}
+.hero{background:linear-gradient(to top,rgba(27,17,64,.95),rgba(27,17,64,0) 65%),url('hero.jpg') center/cover,var(--navy)}
+.btn{background:linear-gradient(135deg,#ff4d6d,#ff8a3d);box-shadow:0 8px 20px rgba(255,77,109,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--gold);box-shadow:0 8px 20px rgba(46,230,200,.3)}
+.price{background:linear-gradient(135deg,#2ee6c8,#8ff5a8)}
+#faq{background:linear-gradient(135deg,#1b1140,#4b1d7a)}
+#visit{background:linear-gradient(180deg,#f7f4ff,#ffe9ee)}
+footer{background:linear-gradient(90deg,#4b1d7a,#ff4d6d)}
+.card{animation:rise .7s backwards}
+.card>img{transition:transform .5s}
+.card:hover>img{transform:scale(1.06)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:1140px;margin:24px auto 0;padding:0 18px}
+.strip div{background:#fff;border-radius:16px;padding:16px 8px;text-align:center;font-weight:600;box-shadow:0 8px 24px rgba(27,17,64,.1);border-bottom:4px solid var(--red)}
+.strip span{display:block;font-size:28px}
+dialog[open]{animation:pop .35s ease}
+#welcome{width:min(420px,92vw);text-align:center;overflow:hidden}
+#welcome .top{background:linear-gradient(135deg,#1b1140,#7b2a8c,#ff4d6d);color:#fff;padding:36px 20px 26px}
+#welcome h3{font-size:38px;font-style:italic}
+#welcome .body{padding:22px}
+#welcome .btn{display:block;width:100%;margin:0 0 10px;text-align:center;font-size:16px}
+.wa{animation:pulse 2s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:700px){
+  .hero{display:block;min-height:0;padding-top:56.25vw;background:linear-gradient(transparent 75%,#1b1140) top/100% 56.25vw no-repeat,url('hero.jpg') top/100% auto no-repeat,var(--navy)}
+  .hero .wrap{padding:14px 18px 30px}
+  h1{font-size:44px}
+  .hero .btn{display:block;text-align:center;margin:0 0 10px}
+  .logo{font-size:24px}
+  nav{gap:14px;font-size:13px}
+  .strip{gap:8px;padding:0 12px;font-size:12px}
+  .grid{grid-template-columns:1fr}
+  .filters input,.filters select{flex:100%}
+  #modal{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<dialog id="welcome">
+  <button class="close" onclick="welcome.close()" aria-label="Close">×</button>
+  <div class="top"><h3>Welcome to Bike Mania</h3><p>Your next ride is waiting</p></div>
+  <div class="body">
+    <a class="btn" href="#bikes" onclick="welcome.close()">View Bikes</a>
+    <a class="btn alt" id="welcomeWa" target="_blank">Ask on WhatsApp</a>
+  </div>
+</dialog>
+
+<script>
+document.querySelector('.hero').insertAdjacentHTML('afterend',
+  '<div class="strip"><div><span>📋</span>Full Bike Specs</div><div><span>🗓️</span>Open 7 Days</div><div><span>📍</span>DHA Phase 6</div></div>');
+
+setTimeout(() => {
+  let seen;
+  try { seen = sessionStorage.getItem('welcome'); sessionStorage.setItem('welcome', '1'); } catch (e) {}
+  const box = document.getElementById('welcome');
+  if (seen || document.querySelector('dialog[open]')) return;
+  document.getElementById('welcomeWa').href = waLink('Hello Bike Mania, I want to ask about a bike.');
+  box.showModal();
+}, 1500);
+</script>
