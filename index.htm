@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike Mania | Bike Showroom in DHA Lahore</title>
+<meta name="description" content="Bike Mania, bike showroom and dealership in DHA Phase 6, Lahore.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff8a1f'/><text x='32' y='43' font-size='30' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23101012'>BM</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--card:#17171a;--line:#2a2a2f;--text:#f3efe8;--muted:#a29e97;--accent:#ff8a1f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,sans-serif}
+h1,h2,h3,.logo{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:rgba(13,13,15,.93);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-size:28px;font-weight:800;display:flex;align-items:center}
+.logo span{color:var(--accent);margin-left:6px}
+.logo img{height:44px}
+nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.hero{min-height:78vh;display:flex;align-items:flex-end;background:linear-gradient(to top,#0d0d0f,rgba(13,13,15,.35)),url('images/hero.jpg') center/cover,radial-gradient(circle at 75% 25%,#4a2a10,#0d0d0f 65%)}
+.hero .wrap{width:100%;padding-bottom:56px}
+h1{font-size:clamp(48px,10vw,104px);max-width:800px}
+.hero p{color:#d8d3ca;margin:12px 0 24px;max-width:480px}
+.btn{display:inline-block;background:var(--accent);color:#111;font-weight:600;padding:13px 24px;border-radius:6px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #666;margin-left:8px}
+section{padding:64px 0}
+h2{font-size:clamp(34px,6vw,52px);margin-bottom:24px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:6px;font:inherit;flex:1;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;position:relative;text-align:left;color:inherit;font:inherit;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
+.info{padding:16px}
+.info h3{font-size:25px}
+.meta{color:var(--muted);font-size:14px}
+.price{color:var(--accent);font-weight:600;font-size:19px;margin-top:8px}
+.sold{position:absolute;top:18px;left:-42px;transform:rotate(-45deg);background:#e5232b;color:#fff;font-weight:800;letter-spacing:3px;padding:6px 48px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:10px}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px}
+.visit p{margin-bottom:12px;color:var(--muted)}
+iframe{width:100%;height:340px;border:0;border-radius:12px}
+.social{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-weight:600;color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:14px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:6;background:#25d366;color:#04210f;padding:13px 20px;border-radius:40px;font-weight:600;box-shadow:0 6px 20px #0008}
+dialog{margin:auto;width:min(720px,96vw);max-height:94vh;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px}
+dialog::backdrop{background:#000d}
+.main{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000;display:block}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px}
+.thumbs img{width:76px;height:58px;object-fit:cover;border-radius:6px;cursor:pointer;flex:none}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px}
+td{padding:9px 0;border-bottom:1px solid var(--line)}
+td:first-child{color:var(--muted)}
+.close{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#000c;color:#fff;font-size:22px;cursor:pointer}
+@media(max-width:600px){nav a:nth-child(2){display:none}section{padding:46px 0}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#"><img src="images/logo.png" alt="Bike Mania" onerror="this.parentNode.innerHTML='Bike<span>Mania</span>'"></a>
+  <nav><a href="#bikes">Bikes</a><a href="#faq">FAQs</a><a href="#visit">Visit Us</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1 id="headline">Find Your Next Ride</h1>
+  <p id="subline">Quality bikes with clear specifications, in DHA Lahore.</p>
+  <a class="btn" href="#bikes">View Bikes</a><a class="btn ghost" href="#visit">Visit Showroom</a>
+</div></div>
+
+<section id="bikes"><div class="wrap">
+  <h2>Our Bikes</h2>
+  <div class="filters">
+    <input id="search" placeholder="Search bikes..." aria-label="Search bikes">
+    <select id="brand" aria-label="Brand"><option value="">All brands</option></select>
+  </div>
+  <div class="grid" id="grid">Loading bikes...</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions &amp; Answers</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+  <h2>Visit Us</h2>
+  <div class="visit">
+    <div>
+      <p id="address"></p>
+      <p id="weekdays"></p>
+      <p id="sunday"></p>
+      <a class="btn" id="waBtn" target="_blank">Chat on WhatsApp</a>
+      <div class="social">
+        <a href="https://instagram.com/bikemania.pk" target="_blank">Instagram</a>
+        <a href="https://facebook.com/bikemania.pk" target="_blank">Facebook</a>
+        <a href="https://youtube.com/@bikemania.pk" target="_blank">YouTube</a>
+      </div>
+    </div>
+    <iframe id="map" title="Showroom location" loading="lazy"></iframe>
+  </div>
+</div></section>
+
+<footer>&copy; <span id="yr"></span> Bike Mania. All rights reserved.</footer>
+<a class="wa" id="waFloat" target="_blank">WhatsApp</a>
+<dialog id="modal"></dialog>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzyzTg_AQ-YoX6uITCZLJRLwI3SxBuUhxNbMMrk0LQueEFu_YRqTnWvDd4fVHoi8p6w/exec';
+
+const DEMO = {
+  settings: {
+    whatsapp: '03079549577',
+    address: '519/C, DHA Phase 6, Lahore Cantt',
+    map: 'DHA Phase 6, Lahore',
+    weekdays: 'Monday to Saturday: 11 AM to 10 PM',
+    sunday: 'Sunday: 2 PM to 8 PM'
+  },
+  bikes: [{title:'SAMPLE Honda CG 125',brand:'Honda',year:2023,cc:125,type:'4-Stroke OHV',condition:'Excellent',accidental:'No',color:'Red',price:215000,mileage:8000,status:'Available',photos:''}],
+  faqs: []
+};
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const NOPHOTO = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23222'/><text x='200' y='155' fill='%23888' font-family='Arial' text-anchor='middle'>Photo coming soon</text></svg>";
+const photos = b => {
+  const list = String(b.photos || '').split(',').map(p => p.trim()).filter(Boolean)
+    .map(p => p.startsWith('http') ? p : 'images/' + encodeURIComponent(p));
+  return list.length ? list : [NOPHOTO];
+};
+const img = (src, cls) => `<img class="${cls || ''}" src="${esc(src)}" loading="lazy" alt="Bike photo" onerror="this.onerror=null;this.src=NOPHOTO">`;
+const money = n => n ? 'PKR ' + Number(String(n).replace(/[^0-9]/g, '')).toLocaleString('en-PK') : 'Ask for price';
+
+let data, phone;
+const waLink = text => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+function start(d) {
+  data = d;
+  const s = d.settings;
+  phone = String(s.whatsapp).replace(/\D/g, '').replace(/^0/, '92');
+  ['headline','subline','address','weekdays','sunday'].forEach(k => { if (s[k]) $(k).textContent = s[k]; });
+  $('map').src = 'https://www.google.com/maps?q=' + encodeURIComponent(s.map) + '&output=embed';
+  $('waBtn').href = $('waFloat').href = waLink('Hello Bike Mania, I want to ask about a bike.');
+  [...new Set(d.bikes.map(b => b.brand))].sort().forEach(n => $('brand').add(new Option(n, n)));
+  $('faqs').innerHTML = d.faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  $('faq').style.display = d.faqs.length ? '' : 'none';
+  render();
+}
+
+function render() {
+  const q = $('search').value.toLowerCase(), br = $('brand').value;
+  const html = data.bikes.map((b, i) => ({b, i}))
+    .filter(({b}) => (!br || b.brand === br) && `${b.title} ${b.brand} ${b.year} ${b.color}`.toLowerCase().includes(q))
+    .map(({b, i}) => `<button class="card" onclick="openBike(${i})">
+      ${img(photos(b)[0])}
+      ${b.status === 'Sold' ? '<div class="sold">SOLD</div>' : ''}
+      <div class="info"><h3>${esc(b.title)}</h3>
+      <div class="meta">${esc(b.year)} · ${esc(b.cc)}cc · ${esc(b.color)}</div>
+      <div class="price">${money(b.price)}</div></div></button>`).join('');
+  $('grid').innerHTML = html || 'No bikes found.';
+}
+
+function openBike(i) {
+  const b = data.bikes[i], p = photos(b);
+  const rows = [['Brand',b.brand],['Model year',b.year],['Engine capacity',b.cc + ' cc'],['Engine type',b.type],['Condition',b.condition],['Accidental',b.accidental],['Colour',b.color],['Mileage',b.mileage ? Number(b.mileage).toLocaleString() + ' km' : '-']];
+  $('modal').innerHTML = `<button class="close" onclick="modal.close()" aria-label="Close">×</button>
+    ${img(p[0], 'main')}
+    <div class="thumbs">${p.map(x => img(x)).join('')}</div>
+    <div class="info"><h3>${esc(b.title)}</h3><div class="price">${money(b.price)}</div>
+    <table>${rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+    ${b.status === 'Sold' ? '<b style="color:#ff5a60">This bike has been sold.</b>' : `<a class="btn" target="_blank" href="${waLink('Hello, is this bike available? ' + b.title + ' (' + b.year + ', ' + b.color + ')')}">Ask on WhatsApp</a>`}</div>`;
+  $('modal').querySelectorAll('.thumbs img').forEach(t => t.onclick = () => $('modal').querySelector('.main').src = t.src);
+  $('modal').showModal();
+}
+
+$('search').oninput = $('brand').onchange = () => data && render();
+$('modal').onclick = e => { if (e.target === $('modal')) $('modal').close(); };
+$('yr').textContent = new Date().getFullYear();
+
+if (API_URL.startsWith('http')) {
+  fetch(API_URL).then(r => r.json()).then(start)
+    .catch(() => $('grid').textContent = 'Could not load bikes. Please refresh the page.');
+} else {
+  start(DEMO);
+}
+</script>
+</body>
+</html>
